@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="sale_order_view_form" model="ir.ui.view">
+        <field name="name">sale.order.form.godoo</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale_subscription.sale_subscription_order_view_form" />
+        <field name="arch" type="xml">
+            <xpath
+                expr="//field[@name='order_line']/tree/field[@name='name']"
+                position="after"
+            >
+                <field
+                    name="godoo_service_id"
+                    optional="hide"
+                    options="{'no_create': True}"
+                    domain="[('company_id', '=', company_id), ('rebilled', '=', True)]"
+                    attrs="{'column_invisible': [('parent.is_subscription', '=', False)]}"
+                />
+                <field
+                    name="godoo_usage_start"
+                    optional="hide"
+                    attrs="{'column_invisible': [('parent.is_subscription', '=', False)], 'invisible': [('godoo_service_id', '=', False)]}"
+                />
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,40 @@
+# The checks of the GoDoo controller repository that need nothing private.
+
+exclude: |
+  (?x)
+  # The assembled readme of a module, generated from its readme/ fragments
+  /static/description/index\.html$|
+  ^README\.md$
+
+default_language_version:
+  python: python3
+
+repos:
+  # ruff from the PATH, as the controller has it: settings live in .ruff.toml.
+  - repo: local
+    hooks:
+      - id: ruff
+        name: ruff
+        entry: ruff check --fix --exit-non-zero-on-fix
+        language: system
+        types: [python]
+      - id: ruff-format
+        name: ruff format
+        entry: ruff format
+        language: system
+        types: [python]
+
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.0.1
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: debug-statements
+      - id: check-case-conflict
+      - id: check-docstring-first
+      - id: check-executables-have-shebangs
+      - id: check-merge-conflict
+      - id: check-symlinks
+      - id: check-xml
+      - id: mixed-line-ending
+        args: ["--fix=lf"]

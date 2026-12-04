@@ -1,0 +1,21 @@
+{
+    "name": "GoDoo Usage on Subscriptions",
+    "version": "16.0.1.0.0",
+    "author": "GoDoo Pty Ltd",
+    "contributors": ["James Bos"],
+    "license": "Other proprietary",
+    "category": "Sales/Subscriptions",
+    "website": "https://www.godoo.com.au",
+    "summary": "Bill clients for what GoDoo reports their instances used",
+    "depends": ["sale_subscription"],
+    "data": [
+        "security/security.xml",
+        "security/ir.model.access.csv",
+        "views/godoo_service_views.xml",
+        "views/sale_order_views.xml",
+        "views/res_config_settings_views.xml",
+    ],
+    "installable": True,
+    "application": False,
+    "auto_install": False,
+}

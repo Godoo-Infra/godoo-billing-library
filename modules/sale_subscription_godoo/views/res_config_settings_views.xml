@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.form.godoo</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="sale.res_config_settings_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//div[@data-key='sale_management']" position="inside">
+                <h2>GoDoo</h2>
+                <div class="row mt16 o_settings_container" id="godoo_usage">
+                    <div class="col-12 col-lg-6 o_setting_box">
+                        <div class="o_setting_right_pane">
+                            <span class="o_form_label">Hosting usage</span>
+                            <span
+                                class="fa fa-lg fa-building-o"
+                                title="Values set here are company-specific."
+                                groups="base.group_multi_company"
+                            />
+                            <div class="text-muted">
+                                Bill subscription lines for what GoDoo reports
+                                each instance used. Usage is read before
+                                recurring invoices are created.
+                            </div>
+                            <div class="content-group">
+                                <div class="row mt16">
+                                    <label
+                                        for="godoo_api_url"
+                                        string="API URL"
+                                        class="col-lg-3 o_light_label"
+                                    />
+                                    <field name="godoo_api_url" />
+                                </div>
+                                <div class="row">
+                                    <label
+                                        for="godoo_api_key"
+                                        string="API key"
+                                        class="col-lg-3 o_light_label"
+                                    />
+                                    <field name="godoo_api_key" password="True" />
+                                </div>
+                                <div class="row">
+                                    <label
+                                        for="godoo_usage_date"
+                                        string="Last read"
+                                        class="col-lg-3 o_light_label"
+                                    />
+                                    <field name="godoo_usage_date" />
+                                </div>
+                                <div class="mt8">
+                                    <button
+                                        name="action_godoo_sync"
+                                        type="object"
+                                        string="Read Usage Now"
+                                        icon="fa-refresh"
+                                        class="btn-link"
+                                    />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

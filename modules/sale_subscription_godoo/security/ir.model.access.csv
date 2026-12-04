@@ -1,0 +1,8 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_godoo_service_salesman,godoo.service salesman,model_godoo_service,sales_team.group_sale_salesman,1,0,0,0
+access_godoo_service_manager,godoo.service sales manager,model_godoo_service,sales_team.group_sale_manager,1,1,0,0
+access_godoo_service_invoicing,godoo.service invoicing,model_godoo_service,account.group_account_invoice,1,0,0,0
+access_godoo_usage_salesman,godoo.usage salesman,model_godoo_usage,sales_team.group_sale_salesman,1,0,0,0
+access_godoo_usage_invoicing,godoo.usage invoicing,model_godoo_usage,account.group_account_invoice,1,0,0,0
+access_godoo_usage_invoiced_salesman,godoo.usage.invoiced salesman,model_godoo_usage_invoiced,sales_team.group_sale_salesman,1,0,0,0
+access_godoo_usage_invoiced_invoicing,godoo.usage.invoiced invoicing,model_godoo_usage_invoiced,account.group_account_invoice,1,0,0,0
